@@ -43,6 +43,9 @@ Benvingut/da al mòdul de **Fonaments 1**. Aquest bloc estableix les bases del r
 - **Divisió euclidiana i representants canònics**
 - **Existència d'inversos i cossos finits $\mathbb{Z}/p\mathbb{Z}$**
 
+### 6. [[06. Relacions funcionals]]
+
+
 ---
 *Enllaços de navegació:*
 - [[Índex|← Tornar a l'Índex General del Grau]]
