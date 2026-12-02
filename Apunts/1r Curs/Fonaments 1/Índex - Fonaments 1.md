@@ -44,7 +44,12 @@ Benvingut/da al mòdul de **Fonaments 1**. Aquest bloc estableix les bases del r
 - **Existència d'inversos i cossos finits $\mathbb{Z}/p\mathbb{Z}$**
 
 ### 6. [[06. Relacions funcionals]]
-
+- **Definició de relació funcional i igualtat de funcions**
+- **Operacions amb funcions (avaluació, composició i estructura heretada)**
+- **Imatge i preimatge**
+- **Compatibilitat de la preimatge amb $\cup$, $\cap$ i $\complement$**
+- **Injectivitat, exhaustivitat i bijectivitat**
+- **Invertibilitat de bijeccions**
 
 ---
 *Enllaços de navegació:*

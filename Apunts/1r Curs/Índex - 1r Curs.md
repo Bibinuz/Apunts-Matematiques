@@ -23,6 +23,7 @@ Assignatura que estableix el llenguatge formal, la lògica matemàtica, mètodes
   - [[03. Relacions Binàries i Ordre]]
   - [[04. Relacions d'Equivalència]]
   - [[05. Enters Modulars]]
+  - [[06. Relacions funcionals]]
 
 ---
 
