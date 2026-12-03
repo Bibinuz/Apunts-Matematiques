@@ -9,7 +9,7 @@ Assignatures troncals i formació bàsica de primer any:
 - **[[Índex - Àlgebra 1|Àlgebra Lineal 1]]:** Sistemes d'equacions lineals, matrius, determinants i espais vectorials.
 - **[[Índex - Fonaments 1|Fonaments de les Matemàtiques 1]]:** Lògica, mètodes de demostració, teoria de conjunts, ordres i equivalència.
 - **[[Índex - Funcions 1|Funcions de Variable Real 1]]:** Nombres reals, completesa, cardinalitat de Cantor, successions i criteris de límits.
-- **[[Índex - Mecànica Clàssica|Mecànica Clàssica]]:** Cinemàtica vectorial 2D/3D, dinàmica newtoniana i centres de masses.
+- **[[Índex - Mecànica Clàssica|Mecànica Clàssica]]:** Anàlisi dimensional, cinemàtica 1D/2D/3D, dinàmica newtoniana, treball i energia, moment lineal, rotació, moment angular, gravitació universal i oscil·lacions.
 
 ---
 
