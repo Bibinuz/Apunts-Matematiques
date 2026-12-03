@@ -51,6 +51,11 @@ Benvingut/da al mòdul d'**Àlgebra 1**. Aquest bloc cobreix la teoria fonamenta
 - **Suma i intersecció de subespais vectorials**
 - **Fórmula de Grassmann**
 - **Suma directa**
+- **Espai vectorial quocient**
+
+### 6. [[06. Aplicacions Lineals]]
+- **Definició d'aplicació lineal**
+- **Nucli i imatge**
 
 ---
 *Enllaços de navegació:*
