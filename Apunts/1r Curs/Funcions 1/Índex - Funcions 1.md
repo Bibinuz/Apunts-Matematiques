@@ -1,6 +1,6 @@
 # Índex — Funcions de Variable Real 1
 
-Benvingut/da al mòdul de **Funcions de Variable Real 1**. Aquest bloc estableix els fonaments de l'anàlisi real: la construcció i propietats dels nombres reals, cardinalitat i teoria de la numerabilitat de Cantor, i la teoria de successions i convergència.
+Benvingut/da al mòdul de **Funcions de Variable Real 1**. Aquest bloc estableix els fonaments de l'anàlisi real: la construcció i propietats dels nombres reals, cardinalitat i teoria de la numerabilitat de Cantor, la teoria de successions i subsuccessions, i l'estudi de funcions d'una variable (límit, continuïtat, discontinuïtats i Teorema de Bolzano).
 
 ---
 
@@ -49,8 +49,7 @@ Benvingut/da al mòdul de **Funcions de Variable Real 1**. Aquest bloc estableix
 ### 5. [[05. Funcions d'una variable]]
 - **Conceptes bàsics**
 - **Límit d'una funció en un punt**
-- **Continuïtat**
-- **Composició de funcions**
+- **Continuïtat (i continuïtat de la composició)**
 - **Discontinuïtats**
 - **Teorema de Bolzano**
 

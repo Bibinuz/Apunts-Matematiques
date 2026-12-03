@@ -5,18 +5,19 @@ Benvingut/da al recull d'apunts del **Primer Curs del Grau de Matemàtiques (UAB
 ---
 
 ### 1. [[Índex - Àlgebra 1|Àlgebra Lineal 1]]
-Assignatura centrada en l'estudi de sistemes d'equacions lineals, càlcul matricial, determinants, espais vectorials i dependència lineal.
+Assignatura centrada en l'estudi de sistemes d'equacions lineals, càlcul matricial, determinants, espais vectorials, dimensió, operacions amb subespais i aplicacions lineals.
 - **Temes:**
   - [[01. Sistemes Lineals, Matrius i Operacions Elementals]]
   - [[02. PAQ-Reducció, Rang i Teorema de Rouché-Frobenius]]
   - [[03. Determinants]]
   - [[04. Espais Vectorials]]
   - [[05. Dimensió i Operacions amb Subespais]]
+  - [[06. Aplicacions Lineals]]
 
 ---
 
 ### 2. [[Índex - Fonaments 1|Fonaments de les Matemàtiques 1]]
-Assignatura que estableix el llenguatge formal, la lògica matemàtica, mètodes de demostració, relacions binàries, conjunts ordenats i relacions d'equivalència.
+Assignatura que estableix el llenguatge formal, la lògica matemàtica, mètodes de demostració, relacions binàries, conjunts ordenats, relacions d'equivalència, enters modulars i relacions funcionals.
 - **Temes:**
   - [[01. Resolució d'Equacions i Mètodes de Demostració]]
   - [[02. Teoria de Conjunts i Construccions Fonamentals]]
@@ -28,7 +29,7 @@ Assignatura que estableix el llenguatge formal, la lògica matemàtica, mètodes
 ---
 
 ### 3. [[Índex - Funcions 1|Funcions de Variable Real 1]]
-Assignatura dedicada a l'anàlisi matemàtica rigorosa a la recta real $\mathbb{R}$: axioma de completesa, numerabilitat de Cantor, teoria de successions i criteris de convergència.
+Assignatura dedicada a l'anàlisi matemàtica rigorosa a la recta real $\mathbb{R}$: axioma de completesa, numerabilitat de Cantor, teoria de successions, límits de funcions, continuïtat i Teorema de Bolzano.
 - **Temes:**
   - [[01. Els Nombres Reals i Propietats Fonamentals]]
   - [[02. Cardinalitat i Numerabilitat]]

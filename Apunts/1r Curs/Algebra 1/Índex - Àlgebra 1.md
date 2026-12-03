@@ -1,6 +1,6 @@
 # Índex — Àlgebra Lineal 1
 
-Benvingut/da al mòdul d'**Àlgebra 1**. Aquest bloc cobreix la teoria fonamental de sistemes lineals, àlgebra matricial, reducció per files i columnes, rang, invertibilitat, resolució mitjançant el Teorema de Rouché-Frobenius i la teoria axiomàtica dels determinants.
+Benvingut/da al mòdul d'**Àlgebra 1**. Aquest bloc cobreix la teoria fonamental de sistemes lineals, àlgebra matricial, reducció per files i columnes, rang, invertibilitat, Teorema de Rouché-Frobenius, determinants, espais vectorials, dimensió, operacions amb subespais (suma directa, Fórmula de Grassmann i espai quocient) i aplicacions lineals.
 
 ---
 
