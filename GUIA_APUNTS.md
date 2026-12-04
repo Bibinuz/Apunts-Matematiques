@@ -11,6 +11,7 @@ Bones pràctiques, convencions d'estil i protocol per redactar i actualitzar els
 3. **Fidelitat al Temari Impartit:** Les notes han de reflectir el que realment s'ha fet a classe. No s'han d'afegir teories o seccions de llibres externs que no s'hagin explicat.
 4. **Tractament d'Errors o Errates:** Si en passar a net es detecta una relliscada (un signe equivocat, un error de càlcul, un índex canviat o una incoherència lògica), es corregeix per mantenir el rigor.
 5. **Interconnexió:** Ús de wikilinks d'Obsidian (`[[Nom de la Nota]]`) i actualització dels índexs perquè tot estigui connectat.
+6. **Compatibilitat amb l'Script de Generació:** Escriu utilitzant només elements estàndard de Markdown i $\LaTeX$ perquè l'script que genera el llibre HTML pugui interpretar i reconèixer totes les notes sense errors. Evita extensions particulars o diagrames com Mermaid que puguin trencar la compilació.
 
 ---
 
@@ -63,7 +64,7 @@ Aquest protocol el pot seguir qualsevol persona manualment o bé demanar-lo a un
    * *Si és continuació d'un tema:* S'amplia la nota existent (`Apunts/<Curs>/<Assignatura>/<Tema Actual>.md`).
    * *Si comença un tema nou:* Es crea la següent nota (`<NN+1>. <Nom del Nou Tema>.md`) dins de `Apunts/<Curs>/<Assignatura>/`.
 3. **Redactar i passar a net:**
-   * **Si ho fas manualment:** Escriu el contingut a Obsidian amb el màxim rigor pas a pas, emprant $\LaTeX$ i destacant els teoremes amb callouts. Si veus una errada als apunts originals, corregeix-la, si s'escau es pot indicar.
+   * **Si ho fas manualment:** Escriu el contingut a Obsidian amb el màxim rigor pas a pas, emprant $\LaTeX$ i destacant els teoremes amb callouts. Si veus una errada als apunts originals, corregeix-la.
    * **Si fas servir una IA:** Dóna-li les fotos i indica-li exactament on van.
      *Exemple de prompt:*
      > *"He afegit noves fotos a `Apunts Fotos/Algebra1/`. Són la continuació del tema `04. Espais Vectorials.md` (1r Curs). Passa-les a net seguint la GUIA_APUNTS.md i actualitza els índexs."*

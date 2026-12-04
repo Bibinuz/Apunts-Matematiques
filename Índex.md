@@ -24,5 +24,9 @@ Assignatures avançades de segon any:
 > [!TIP] Com moure's ràpidament
 > - **Cerca global ràpida:** Prem `Ctrl + O` (o `Cmd + O` a macOS) per obrir qualsevol nota directament escrivint el seu nom.
 > - **Vista de graf (*Graph View*):** Prem `Ctrl + G` per explorar visualment com es connecten els conceptes entre assignatures i cursos.
-> - **Compilació del Llibre:** Pots generar un document HTML / llibre complet amb el script `python3 scripts/generar_llibre.py` (admet opcions per filtrar per curs o assignatura). Obrint aquest fitxer html en el navegador pots descarregar el llibre com a **PDF**.
+> - **Compilació del Llibre:** Pots generar un document HTML / llibre complet amb el script `python3 scripts/generar_llibre.py` , admet opcions per filtrar per curs o assignatura com: 
+> 	- `python3 scripts/generar_llibre.py -c 1` per generar el llibre de primer.
+> 	- `python3 scripts/generar_llibre.py -a Fonaments` per generar el llibre amb totes les assignatures que comencin per `Fonaments`. 
+> 		- Si fem `-a F` generara el llibre de Fonaments i Funcions.
+> - Obrint aquest fitxer html en el navegador pots descarregar el llibre com a **PDF**.
 > - **Afegir nous apunts:** Consulta el document guia situat a l'arrel: [`GUIA_APUNTS.md`](GUIA_APUNTS.md).
