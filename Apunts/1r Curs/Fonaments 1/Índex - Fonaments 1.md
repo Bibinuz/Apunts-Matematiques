@@ -58,6 +58,7 @@ Benvingut/da al mòdul de **Fonaments 1**. Aquest bloc estableix les bases del r
 - **Construcció formal i definició de $\mathbb{C}$**
 - **Resolució d'equacions de segon grau**
 - **El pla complex i la forma polar**
+- **Conjugació**
 
 ---
 *Enllaços de navegació:*

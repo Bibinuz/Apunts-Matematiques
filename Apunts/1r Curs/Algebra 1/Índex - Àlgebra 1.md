@@ -56,6 +56,9 @@ Benvingut/da al mòdul d'**Àlgebra 1**. Aquest bloc cobreix la teoria fonamenta
 ### 6. [[06. Aplicacions Lineals]]
 - **Definició d'aplicació lineal**
 - **Nucli i imatge**
+- **Propietats d'aplicacions lineals**
+- **Teoremes importants**
+- **Representació matricial d'aplicacions lineals**
 
 ---
 *Enllaços de navegació:*
