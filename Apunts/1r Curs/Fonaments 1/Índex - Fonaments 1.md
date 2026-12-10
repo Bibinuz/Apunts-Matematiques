@@ -1,6 +1,6 @@
 # Índex — Fonaments de les Matemàtiques 1
 
-Benvingut/da al mòdul de **Fonaments 1**. Aquest bloc estableix les bases del raonament matemàtic rigorós: mètodes de demostració, teoria de conjunts formal, construccions canòniques, relacions binàries (ordre i equivalència), enters modulars i relacions funcionals.
+Benvingut/da al mòdul de **Fonaments 1**. Aquest bloc estableix les bases del raonament matemàtic rigorós: mètodes de demostració, teoria de conjunts formal, construccions canòniques, relacions binàries (ordre i equivalència), enters modulars, relacions funcionals i nombres complexos.
 
 ---
 
@@ -52,6 +52,12 @@ Benvingut/da al mòdul de **Fonaments 1**. Aquest bloc estableix les bases del r
 - **Injectivitat, exhaustivitat i bijectivitat**
 - **Invertibilitat de bijeccions**
 - **Criteris d'injectivitat, exhaustivitat i bijectivitat**
+
+### 7. [[07. Nombres complexos]]
+- **Motivació i origen dels nombres imaginaris**
+- **Construcció formal i definició de $\mathbb{C}$**
+- **Resolució d'equacions de segon grau**
+- **El pla complex i la forma polar**
 
 ---
 *Enllaços de navegació:*

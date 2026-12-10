@@ -52,6 +52,7 @@ Benvingut/da al mòdul de **Funcions de Variable Real 1**. Aquest bloc estableix
 - **Continuïtat (i continuïtat de la composició)**
 - **Discontinuïtats**
 - **Teorema de Bolzano**
+- **Funcions invertibles**
 
 ---
 *Enllaços de navegació:*
