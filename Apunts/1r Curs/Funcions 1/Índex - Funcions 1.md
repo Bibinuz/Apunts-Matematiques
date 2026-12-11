@@ -53,6 +53,8 @@ Benvingut/da al mòdul de **Funcions de Variable Real 1**. Aquest bloc estableix
 - **Discontinuïtats**
 - **Teorema de Bolzano**
 - **Funcions invertibles**
+- **Teorema de Weierstrass**
+- **Continuïtat uniforme**
 
 ---
 *Enllaços de navegació:*
