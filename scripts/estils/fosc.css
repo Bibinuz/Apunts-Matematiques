@@ -1,0 +1,70 @@
+/* ==========================================================================
+   ESTIL «FOSC» — mode nocturn, a pantalla i també al PDF.
+   Fons gris fosc (no negre pur), text clar de baix contrast i callouts amb
+   colors apagats. El PDF desat des del navegador conserva el fons fosc fins a
+   la vora del full (pensat per llegir en pantalla o tauleta, no per imprimir
+   en paper: gastaria molta tinta).
+   S'aplica a sobre de estils_llibre.css (només sobreescriu el que canvia).
+   ========================================================================== */
+
+:root {
+  --bg-page: #15171c;
+  --bg-card: #1d2027;
+  --color-text: #d6d9df;
+  --color-text-muted: #aab0bb;
+  --color-muted: #8b93a1;
+  --color-subtle: #6b7280;
+  --color-primary: #f1f3f6;
+  --color-secondary: #c3c9d3;
+  --color-navy: #8ab4f8;
+  --color-accent: #7aa2f7;
+  --color-accent-hover: #a5c0ff;
+  --color-course-border: #3b4a6b;
+  --color-border: #2e323b;
+  --color-border-dark: #3d424d;
+
+  --callout-important-border: #7aa2f7;
+  --callout-important-bg: #1b2233;
+  --callout-important-header: #222c42;
+  --callout-important-text: #a9c1ff;
+
+  --callout-note-border: #56b6c2;
+  --callout-note-bg: #172628;
+  --callout-note-header: #1d3134;
+  --callout-note-text: #8fd3dc;
+
+  --callout-warning-border: #e0af68;
+  --callout-warning-bg: #2a2318;
+  --callout-warning-header: #352c1c;
+  --callout-warning-text: #f0c98b;
+
+  --callout-tip-border: #9ece6a;
+  --callout-tip-bg: #1d2618;
+  --callout-tip-header: #25311e;
+  --callout-tip-text: #bfe39a;
+
+  --bg-toolbar: rgba(40, 44, 52, 0.92);
+}
+
+/* Sense això el navegador no imprimeix els colors de fons (i el PDF surt blanc) */
+html, body, * {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.book-container { box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
+.callout-header { border-bottom-color: rgba(255, 255, 255, 0.06); }
+.callout-badge { color: #15171c; }
+.toolbar-hint { color: var(--color-text); }
+.btn-print { background: var(--color-accent); color: #15171c; }
+.btn-print:hover { background: var(--color-accent-hover); }
+::selection { background: #3b4a6b; }
+
+@media print {
+  /* El fons de @page cobreix també els marges: el full és fosc fins a la vora */
+  @page { background: #1d2027; }
+
+  /* L'estil base força el blanc en imprimir: aquí es manté el fons fosc */
+  html, body, .book-container { background: var(--bg-card) !important; }
+  .part-toc, .toc-container { background: var(--bg-page) !important; }
+}

@@ -16,6 +16,7 @@ Execució recomanada (uv instal·la automàticament les dependències declarades
   uv run scripts/generar_llibre.py -a "Algebra 1"   # Només una assignatura
   uv run scripts/generar_llibre.py -s 2             # Només el semestre 2 del grau (1r curs, 2n sem.)
   uv run scripts/generar_llibre.py --check          # Revisa enllaços i fórmules sense generar res
+  uv run scripts/generar_llibre.py -s 1 -e compacte # Amb un estil alternatiu (scripts/estils/*.css)
 Sense uv: pip install markdown-it-py mdit-py-plugins  i després  python3 scripts/generar_llibre.py ...
 
 Semestres: el grau es divideix en 8 semestres absoluts (semestre = 2·(curs-1) + semestre del curs).
@@ -64,6 +65,7 @@ APUNTS_DIR = BASE_DIR / "Apunts"
 INDEX_MASTER = BASE_DIR / "Índex.md"
 DEFAULT_OUTPUT_FILE = BASE_DIR / "Llibre_Matematiques.html"
 CSS_FILE = Path(__file__).resolve().parent / "estils_llibre.css"
+ESTILS_DIR = Path(__file__).resolve().parent / "estils"     # estils alternatius (capes sobre CSS_FILE)
 
 # KaTeX: versió fixada (la mateixa per al mode servidor i el mode navegador)
 KATEX_VERSION = "0.16.9"
@@ -768,21 +770,50 @@ def descobrir_estructura_apunts(filtre_curs=None, filtre_assignatura=None, filtr
     return subjects_data
 
 
-def carregar_css() -> str:
-    """Carrega el contingut del fitxer CSS d'estils. Si no existeix, retorna un missatge d'avís."""
+def estils_disponibles() -> list:
+    """Noms dels estils alternatius de scripts/estils/ (sense l'extensió .css)."""
+    return sorted(p.stem for p in ESTILS_DIR.glob("*.css")) if ESTILS_DIR.is_dir() else []
+
+
+def resoldre_estil(estil: str):
+    """
+    Retorna la ruta del CSS de l'estil (None per a l'estil per defecte).
+    Accepta el nom d'un estil de scripts/estils/ o la ruta a un fitxer .css propi.
+    """
+    if not estil or estil == "defecte":
+        return None
+    candidat = ESTILS_DIR / f"{estil}.css"
+    if candidat.exists():
+        return candidat
+    propi = Path(estil).expanduser()
+    if propi.suffix == ".css" and propi.exists():
+        return propi.resolve()
+    raise SystemExit(f"Error: estil desconegut '{estil}'. Disponibles: "
+                     f"{', '.join(['defecte'] + estils_disponibles())} (o la ruta a un fitxer .css).")
+
+
+def carregar_css(estil_css: Path = None) -> str:
+    """
+    CSS del llibre: sempre l'estil base (estils_llibre.css) i, a sobre, l'estil alternatiu
+    si se n'ha triat un. Els estils alternatius només sobreescriuen el que canvien.
+    """
     if CSS_FILE.exists():
-        return CSS_FILE.read_text(encoding="utf-8")
-    print(f"Avís: No s'ha trobat el fitxer d'estils CSS a {CSS_FILE}")
-    return "/* Fitxer estils_llibre.css no trobat */"
+        css = CSS_FILE.read_text(encoding="utf-8")
+    else:
+        print(f"Avís: No s'ha trobat el fitxer d'estils CSS a {CSS_FILE}")
+        css = "/* Fitxer estils_llibre.css no trobat */"
+    if estil_css:
+        css += f"\n\n/* ===== Estil alternatiu: {estil_css.name} ===== */\n" + estil_css.read_text(encoding="utf-8")
+    return css
 
 
 def generar_html(parts: list, titol_llibre: str = "Compendi General de Matemàtiques",
                  subtitol: str = "Apunts Teòrics, Teoremes i Demostracions", env: dict = None,
-                 katex_css: str = None) -> str:
+                 katex_css: str = None, estil_css: Path = None) -> str:
     """Genera el document HTML complet amb portada, índex estilitzat i estil de llibre impecable."""
     now = datetime.now()
     data_str = f"{MESOS[now.month - 1]} de {now.year}"
-    css_contingut = carregar_css()
+    css_contingut = carregar_css(estil_css)
 
     # 1. Taula de continguts global (TOC)
     toc = ['<div class="toc-container" id="taula-de-continguts">']
@@ -881,7 +912,7 @@ def generar_html(parts: list, titol_llibre: str = "Compendi General de Matemàti
               {{left: '$', right: '$', display: false}}
             ],
             throwOnError: false
-          }});"></script>"""
+          }}); window.ajustarFormules && window.ajustarFormules();"></script>"""
 
     return f"""<!DOCTYPE html>
 <html lang="ca">
@@ -930,6 +961,48 @@ def generar_html(parts: list, titol_llibre: str = "Compendi General de Matemàti
     {"".join(body)}
   </div>
 
+  <script>
+  /* Fórmules massa amples per a la seva columna: es redueixen fins a un 15 % i, si encara no hi caben,
+     ocupen tota l'amplada de la pàgina (estils a columnes) o es redueixen fins al 70 % (una columna).
+     Mai no es tallen. S'executa en carregar, en imprimir i quan canvia la mida de la finestra. */
+  (function () {{
+    const MIN_REDUCCIO = 0.85, MIN_ABSOLUT = 0.7;
+    function ajustar() {{
+      for (const d of document.querySelectorAll('.katex-display')) {{
+        const k = d.querySelector('.katex');
+        if (!k) continue;
+        k.style.fontSize = '';
+        d.classList.remove('formula-ampla');
+        const cab = () => k.scrollWidth <= d.clientWidth + 1;
+        if (cab()) continue;
+        let f = Math.max(MIN_REDUCCIO, (d.clientWidth - 2) / k.scrollWidth);
+        k.style.fontSize = (f * 100).toFixed(1) + '%';
+        if (cab()) continue;
+        const cols = d.closest('.chapter-body');
+        if (cols && parseInt(getComputedStyle(cols).columnCount) > 1) {{
+          k.style.fontSize = '';
+          d.classList.add('formula-ampla');
+          if (cab()) continue;
+        }}
+        f = Math.max(MIN_ABSOLUT, (d.clientWidth - 2) / k.scrollWidth * (parseFloat(k.style.fontSize) || 100) / 100);
+        k.style.fontSize = (f * 100).toFixed(1) + '%';
+      }}
+      // Taules massa amples per a una columna: ocupen tota l'amplada
+      for (const t of document.querySelectorAll('.chapter-body table')) {{
+        t.classList.remove('formula-ampla');
+        const cols = t.closest('.chapter-body'), cs = getComputedStyle(cols);
+        const n = parseInt(cs.columnCount) || 1;
+        const colW = (cols.clientWidth - (parseFloat(cs.columnGap) || 0) * (n - 1)) / n;
+        if (n > 1 && t.scrollWidth > colW + 1) t.classList.add('formula-ampla');
+      }}
+    }}
+    window.ajustarFormules = ajustar;
+    if (document.readyState === 'complete') ajustar(); else window.addEventListener('load', ajustar);
+    window.addEventListener('beforeprint', ajustar);
+    window.addEventListener('afterprint', ajustar);
+    let t; window.addEventListener('resize', () => {{ clearTimeout(t); t = setTimeout(ajustar, 150); }});
+  }})();
+  </script>
 </body>
 </html>
 """
@@ -965,6 +1038,15 @@ def main():
         help="Compila totes les assignatures de tots els cursos (comportament per defecte)."
     )
     parser.add_argument(
+        "-e", "--estil", "--style",
+        dest="estil",
+        default="defecte",
+        metavar="NOM",
+        help="Estil visual del llibre: 'defecte' o un dels fitxers de scripts/estils/ "
+             f"({', '.join(estils_disponibles()) or 'cap'}), o la ruta a un .css propi. "
+             "Amb un estil no per defecte, el nom del fitxer de sortida porta el sufix _<estil>."
+    )
+    parser.add_argument(
         "--check",
         action="store_true",
         help="No genera cap llibre: revisa enllaços trencats o ambigus, seccions inexistents, "
@@ -984,6 +1066,8 @@ def main():
     if not APUNTS_DIR.exists():
         print(f"Error: No s'ha trobat el directori d'apunts a: {APUNTS_DIR}")
         return 1
+
+    estil_css = resoldre_estil(args.estil)
 
     # 1. Descoberta dinàmica d'assignatures i temes segons filtres
     subjects_data = descobrir_estructura_apunts(filtre_curs=args.curs, filtre_assignatura=args.assignatura,
@@ -1089,6 +1173,8 @@ def main():
         out_path = BASE_DIR / f"Llibre_{slugify(subjects_data[0]['curs_code'])}.html"
     else:
         out_path = DEFAULT_OUTPUT_FILE
+    if estil_css and not args.output:
+        out_path = out_path.with_name(f"{out_path.stem}_{slugify(estil_css.stem)}{out_path.suffix}")
 
     if args.assignatura and len(subjects_data) == 1:
         titol = f"{subjects_data[0]['title']}"
@@ -1108,7 +1194,8 @@ def main():
 
     print(f"Compilant llibre: '{titol}'...")
     html = generar_html(parts, titol_llibre=titol, subtitol=subtitol, env=env,
-                        katex_css=css_katex_inline(katex[1]) if html_formules is not None else None)
+                        katex_css=css_katex_inline(katex[1]) if html_formules is not None else None,
+                        estil_css=estil_css)
     if html_formules is not None:
         html = re.sub("\uE000(\\d+)\uE001", lambda m: html_formules[int(m.group(1))], html)
     elif formules is not None:              # KaTeX no disponible a última hora: tornar als delimitadors
@@ -1122,6 +1209,7 @@ def main():
     print(f"Llibre generat correctament ({total_temes} temes de {len(parts)} assignatures inclosos) a:")
     print(f"   {out_path.resolve()}")
     print(f"   Fórmules: {mode}.")
+    print(f"   Estil: {estil_css.stem if estil_css else 'defecte'}.")
     errors = [p for p in problemes if p[0] == "error"]
     if errors:
         print(f"\nAtenció: {len(errors)} problema(es) detectat(s). Executa amb --check per veure'ls tots:")

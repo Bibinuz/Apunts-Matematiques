@@ -24,10 +24,12 @@ Assignatures avançades de segon any:
 > [!TIP] Com moure's ràpidament
 > - **Cerca global ràpida:** Prem `Ctrl + O` (o `Cmd + O` a macOS) per obrir qualsevol nota directament escrivint el seu nom.
 > - **Vista de graf (*Graph View*):** Prem `Ctrl + G` per explorar visualment com es connecten els conceptes entre assignatures i cursos.
-> - **Compilació del Llibre:** Pots generar un document HTML / llibre complet amb el script `uv run scripts/generar_llibre.py` (consulta el [`README.md`](README.md) per a la instal·lació), admet opcions per filtrar per curs o assignatura com: 
+> - **Compilació del Llibre:** Pots generar un document HTML / llibre complet amb el script `uv run scripts/generar_llibre.py` (consulta el [`README.md`](README.md) per a la instal·lació), admet opcions per filtrar per curs, semestre o assignatura com: 
 > 	- `uv run scripts/generar_llibre.py -c 1` per generar el llibre de primer.
-> 	- `uv run scripts/generar_llibre.py -s 2` per generar el llibre del segon semestre (semestres 1-8 del grau).
-> 	- `uv run scripts/generar_llibre.py -a Fonaments` per generar el llibre amb totes les assignatures que comencin per `Fonaments`. 
-> 		- Si fem `-a F` generara el llibre de Fonaments i Funcions.
-> - Obrint aquest fitxer html en el navegador pots descarregar el llibre com a **PDF**.
+> 	- `uv run scripts/generar_llibre.py -s 2` per generar el llibre del 2n semestre de primer (els semestres es numeren de l'1 al 8 al llarg del grau: `-s 3` és el 1r semestre de segon).
+> 	- `uv run scripts/generar_llibre.py -a Fonaments` per generar el llibre amb totes les assignatures el nom de les quals contingui `Fonaments` (sense distingir majúscules ni accents).
+> 		- Si fem `-a F` generarà el llibre de Fonaments i Funcions.
+> 	- `uv run scripts/generar_llibre.py --check` no genera cap llibre: revisa enllaços trencats i fórmules incorrectes i indica el fitxer i la línia. És recomanable fer-ho abans de pujar canvis.
+> 	- `uv run scripts/generar_llibre.py -s 1 -e compacte` genera el llibre amb un estil alternatiu: `compacte`, `fosc` o `esquema` (detalls al [`README.md`](README.md)).
+> - Obrint aquest fitxer html en el navegador pots descarregar el llibre com a **PDF**. Si tens [Node.js](https://nodejs.org) instal·lat, les fórmules ja vénen renderitzades i el llibre es pot llegir sense connexió.
 > - **Afegir nous apunts:** Consulta el document guia situat a l'arrel: [`GUIA_APUNTS.md`](GUIA_APUNTS.md).

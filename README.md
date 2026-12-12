@@ -64,10 +64,20 @@ No cal saber fer servir la terminal ni comandes complexes de Git:
   uv run scripts/generar_llibre.py -a "Algebra 1" # Només una assignatura
   uv run scripts/generar_llibre.py -s 2         # Només un semestre del grau (1-8): 2 = 2n semestre de 1r
   uv run scripts/generar_llibre.py --check      # No genera res: revisa enllaços trencats i fórmules incorrectes
+  uv run scripts/generar_llibre.py -s 1 -e compacte # Amb un estil alternatiu (vegeu més avall)
   ```
   Sense uv: `pip install markdown-it-py mdit-py-plugins` i després `python3 scripts/generar_llibre.py ...` amb les mateixes opcions.
   - **Fórmules:** si tens [Node.js](https://nodejs.org) instal·lat, l'script renderitza les fórmules amb KaTeX en generar el llibre (la primera vegada descarrega KaTeX automàticament). Així el llibre es llegeix sense connexió i les fórmules mal escrites s'indiquen amb fitxer i línia. Sense Node.js, les fórmules es renderitzen al navegador en obrir l'HTML (cal connexió). Es pot forçar amb `--formules node` o `--formules navegador`.
   - **Revisió (`--check`):** mostra errors (enllaços a notes inexistents, fórmules incorrectes) i avisos (seccions inexistents a `[[Nota#Secció]]`, enllaços ambigus, índexs pendents de crear, assignatures sense semestre). Acaba amb codi d'error si n'hi ha cap. Admet els filtres `-c`, `-s` i `-a`.
+  - **Estils (`-e` / `--estil` / `--style`):** canvia l'aspecte del llibre sense tocar el contingut. Si no s'indica, s'usa l'estil per defecte (`scripts/estils_llibre.css`). Els alternatius són a `scripts/estils/`; el fitxer de sortida porta el sufix de l'estil (ex: `Llibre_semestre-1_compacte.html`). També es pot passar la ruta a un `.css` propi.
+
+    | Estil | Pensat per a |
+    |---|---|
+    | `compacte` | Imprimir: mateix aspecte, lletra i espais reduïts, capítols sense salt de pàgina. |
+    | `fosc` | Llegir de nit. El PDF també surt fosc (per a pantalla o tauleta, no per imprimir en paper). |
+    | `esquema` | Repassar: dues columnes, sense pàgines de presentació de cada assignatura, demostracions atenuades. Les fórmules que no caben a la columna es redueixen una mica o passen a ocupar tota l'amplada: mai no es tallen. |
+
+    Els estils alternatius s'apliquen a sobre de l'estil per defecte i només redefineixen el que canvia, així que qualsevol millora de l'estil base arriba a tots. Per crear-ne un de nou, n'hi ha prou d'afegir un fitxer `scripts/estils/<nom>.css`.
 - **Vista de Graf (*Graph View*):** Prem `Ctrl + G` per explorar gràficament la xarxa de connexions i dependències entre conceptes matemàtics.
 - **Rigor matemàtic en $\LaTeX$:** Totes les definicions, enunciats i demostracions estan tipografiats en $\LaTeX$ estàndard (`$...$` per a fórmules en línia i `$$...$$` per a blocs destacats).
 

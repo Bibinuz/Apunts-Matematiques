@@ -1,0 +1,96 @@
+/* ==========================================================================
+   ESTIL «ESQUEMA» — per repassar abans d'un examen.
+   Dues columnes, sense pàgines de presentació de cada assignatura i sense salt
+   de pàgina entre capítols. Les demostracions (text fora dels callouts)
+   s'atenuen perquè els enunciats destaquin.
+
+   Fórmules: l'amplada de la pàgina es fixa en cm (igual a pantalla i en
+   imprimir), i l'script del llibre redueix lleugerament les fórmules que no
+   caben a la columna; si tot i així no hi caben, les fa ocupar l'amplada de
+   les dues columnes. Cap fórmula queda tallada.
+   S'aplica a sobre de estils_llibre.css (només sobreescriu el que canvia).
+   ========================================================================== */
+
+:root {
+  /* A4 (21 cm) menys els marges laterals de @page (2 × 1.5 cm) */
+  --amplada-full: 18cm;
+}
+
+body { font-size: 9.6pt; line-height: 1.5; }
+
+.book-container {
+  max-width: none;
+  width: calc(var(--amplada-full) + 2 * 1.2cm);
+  padding: 1.2cm;
+}
+
+h1, h2, h3, h4, h5 { margin-top: 1em; margin-bottom: 0.35em; }
+h2.chapter-title {
+  font-size: 14pt;
+  margin-top: 0.6em;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--color-accent);
+}
+h3.section-title { font-size: 11.5pt; margin-top: 1.1em; }
+h4.subsection-title { font-size: 10.2pt; margin-top: 0.9em; }
+h5.subsubsection-title { font-size: 9.8pt; margin-top: 0.7em; }
+
+p { margin: 0 0 0.55em 0; text-align: left; hyphens: auto; }
+ul, ol { margin: 0.25em 0 0.55em 0; padding-left: 1.4em; }
+li { margin: 0.12em 0; }
+li > p { margin-bottom: 0.25em; }
+.katex-display { margin: 0.5em 0; }
+
+/* Text de demostració atenuat; enunciats (callouts) a ple contrast */
+.chapter-body > p, .chapter-body > ol, .chapter-body > ul { color: var(--color-text-muted); }
+
+/* Callouts més lleugers */
+.callout { margin: 0.8em 0; border-left-width: 3px; border-radius: 3px; }
+.callout-header { padding: 4px 9px; gap: 7px; }
+.callout-badge { font-size: 6.5pt; padding: 1px 5px; }
+.callout-title { font-size: 9.4pt; }
+.callout-body { padding: 6px 10px 3px 10px; }
+.callout-body p { margin-bottom: 0.4em; }
+
+table { margin: 0.6em 0; font-size: 8.8pt; }
+th, td { padding: 3px 6px; }
+
+/* Dues columnes (a pantalla i en imprimir, perquè les mesures coincideixin) */
+.chapter-body {
+  column-count: 2;
+  column-gap: 0.9cm;
+  column-rule: 0.5px solid var(--color-border);
+}
+.chapter-body h3, .chapter-body h4, .chapter-body h5 { break-after: avoid; }
+.katex-display { break-inside: avoid; }
+.callout-header { break-after: avoid; }
+
+/* Fórmula massa ampla per a una columna: ocupa tota l'amplada (la marca l'script) */
+.formula-ampla {
+  column-span: all;
+  margin: 0.6em 0;
+  padding: 0.2em 0;
+  border-top: 0.5px dashed var(--color-border-dark);
+  border-bottom: 0.5px dashed var(--color-border-dark);
+}
+
+/* Sense pàgines de part: només una capçalera curta */
+.part-page { margin: 0.4cm 0; padding: 0; }
+.part-title { font-size: 17pt; margin: 0; }
+.part-intro, .part-toc { display: none; }
+.toc-sections { display: none; }
+.toc-container { padding: 14px 20px; column-count: 2; column-gap: 1cm; }
+.toc-part { margin-top: 8px; font-size: 10.5pt; break-after: avoid; }
+.toc-chapter { margin-top: 2px; font-size: 9.5pt; }
+.cover { min-height: 40vh; padding: 30px 20px; }
+
+@media print {
+  body { font-size: 9.6pt; }
+  @page { size: A4; margin: 1.4cm 1.5cm 1.5cm 1.5cm; }
+
+  .book-container { width: var(--amplada-full) !important; padding: 0 !important; }
+  .chapter { page-break-before: auto; break-before: auto; }
+  .part-page { page-break-before: always; break-before: page; }
+  /* Un callout llarg es pot partir entre columnes (si no, deixa forats grans) */
+  .callout { page-break-inside: auto !important; break-inside: auto !important; }
+}
