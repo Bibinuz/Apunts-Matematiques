@@ -71,4 +71,6 @@ Aquest protocol el pot seguir qualsevol persona manualment o bé demanar-lo a un
 4. **Actualitzar els índexs:**
    * Afegeix el llistat dels títols dels apartats (en negreta, sense informació extra) a l'índex de l'assignatura (`Índex - <Assignatura>.md`).
    * Assegura't que l'índex del curs (`Índex - <Curs>.md`) i el general (`Índex.md`) tenen la referència al nou tema.
+   * **Semestres:** a l'índex del curs, cada assignatura ha d'estar enllaçada (`[[Índex - <Assignatura>|...]]`) sota la capçalera del seu semestre (`## 1r Semestre` o `## 2n Semestre`). L'script ho fa servir per a l'opció `-s` (semestres 1-8 del grau).
    * *(Opcional en local)* Si portes el control amb `registre_fotos.csv`, marca les fotos com a processades.
+5. **Revisar:** executa `uv run scripts/generar_llibre.py --check` abans de pujar els canvis. Indica amb fitxer i línia els enllaços trencats, les seccions inexistents a `[[Nota#Secció]]` i les fórmules que no compilen.

@@ -56,13 +56,18 @@ No cal saber fer servir la terminal ni comandes complexes de Git:
   - Els enllaços interns tipus `[[Títol de la Nota]]` permeten navegar entre temes, lemes i referències creuades.
 - **Estructura per Curs:** Totes les notes estan organitzades per curs acadèmic dins de `Apunts/<Curs>/<Assignatura>/`. Cada assignatura conté el seu propi `Índex - <Assignatura>.md` per facilitar l'accés directe.
 - **Compilació en Llibre HTML / PDF:**
-  Pots compilar els apunts amb l'script de generació:
+  Pots compilar els apunts amb l'script de generació. La manera recomanada és amb [uv](https://docs.astral.sh/uv/getting-started/installation/), que instal·la automàticament les dependències la primera vegada (funciona igual a Windows, Linux i macOS):
   ```bash
-  python3 scripts/generar_llibre.py          # Tot el compendi (Llibre_Matematiques.html)
-  python3 scripts/generar_llibre.py --curs 1 # Només 1r Curs (Llibre_1r-curs.html)
-  python3 scripts/generar_llibre.py --curs 2 # Només 2n Curs (Llibre_2n-curs.html)
-  python3 scripts/generar_llibre.py -a "Algebra 1" # Només una assignatura
+  uv run scripts/generar_llibre.py          # Tot el compendi (Llibre_Matematiques.html)
+  uv run scripts/generar_llibre.py --curs 1 # Només 1r Curs (Llibre_1r-curs.html)
+  uv run scripts/generar_llibre.py --curs 2 # Només 2n Curs (Llibre_2n-curs.html)
+  uv run scripts/generar_llibre.py -a "Algebra 1" # Només una assignatura
+  uv run scripts/generar_llibre.py -s 2         # Només un semestre del grau (1-8): 2 = 2n semestre de 1r
+  uv run scripts/generar_llibre.py --check      # No genera res: revisa enllaços trencats i fórmules incorrectes
   ```
+  Sense uv: `pip install markdown-it-py mdit-py-plugins` i després `python3 scripts/generar_llibre.py ...` amb les mateixes opcions.
+  - **Fórmules:** si tens [Node.js](https://nodejs.org) instal·lat, l'script renderitza les fórmules amb KaTeX en generar el llibre (la primera vegada descarrega KaTeX automàticament). Així el llibre es llegeix sense connexió i les fórmules mal escrites s'indiquen amb fitxer i línia. Sense Node.js, les fórmules es renderitzen al navegador en obrir l'HTML (cal connexió). Es pot forçar amb `--formules node` o `--formules navegador`.
+  - **Revisió (`--check`):** mostra errors (enllaços a notes inexistents, fórmules incorrectes) i avisos (seccions inexistents a `[[Nota#Secció]]`, enllaços ambigus, índexs pendents de crear, assignatures sense semestre). Acaba amb codi d'error si n'hi ha cap. Admet els filtres `-c`, `-s` i `-a`.
 - **Vista de Graf (*Graph View*):** Prem `Ctrl + G` per explorar gràficament la xarxa de connexions i dependències entre conceptes matemàtics.
 - **Rigor matemàtic en $\LaTeX$:** Totes les definicions, enunciats i demostracions estan tipografiats en $\LaTeX$ estàndard (`$...$` per a fórmules en línia i `$$...$$` per a blocs destacats).
 

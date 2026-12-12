@@ -231,6 +231,24 @@ a.internal-link:hover {
   border-bottom: 2px solid var(--color-course-border);
 }
 
+.toc-semester-heading {
+  font-family: var(--font-heading);
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 18px;
+  margin-left: 6px;
+}
+
+.toc-semester-abs {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--color-muted);
+}
+
 .toc-part {
   font-family: var(--font-heading);
   font-weight: 700;
