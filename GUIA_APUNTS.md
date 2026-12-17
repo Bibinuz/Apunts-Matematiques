@@ -53,8 +53,8 @@ Matematiques/
   * `> [!WARNING] Atenció`: Trampes típiques o casos especials.
   * `> [!TIP] Intuïció`: Interpretacions geomètriques o consells pràctics.
 * **Navegació:** Al final de cada nota s'inclouen enllaços a l'`[[Índex]]`, a l'índex del curs (`[[Índex - 1r Curs]]`), a l'índex de l'assignatura, i al tema anterior/següent.
-* **Exemples:** Quan s'afegeixin exemples fer-ho utilitzant "####".
-* **Demostracions:** Començar totes les demostracions amb una petita explicació del mètode seguit i l'objectiu. Començar-les sempre amb la paraula "**Demostració:**", en negreta.
+* **Exemples:** Cada exemple s'escriu amb una capçalera `#### Exemple` (o `#### Exemple: <títol>` si convé nomenar-lo; `#### Exemple 1`, `#### Exemple 2`... si n'hi ha diversos). No s'escriuen en callouts, ni en línia dins d'un llistat o d'un paràgraf.
+* **Demostracions:** Cada demostració comença amb `**Demostració:**` (en negreta i amb dos punts), sense capçalera, seguida d'una frase breu que indica el mètode seguit i l'objectiu (per inducció, per reducció a l'absurd, per doble inclusió, etc.). Es tanquen amb `\blacksquare`.
 
 ---
 
