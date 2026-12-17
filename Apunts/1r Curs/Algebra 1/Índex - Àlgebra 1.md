@@ -59,6 +59,7 @@ Benvingut/da al mòdul d'**Àlgebra 1**. Aquest bloc cobreix la teoria fonamenta
 - **Propietats d'aplicacions lineals**
 - **Teoremes importants**
 - **Representació matricial d'aplicacions lineals**
+- **Espai dual**
 
 ---
 *Enllaços de navegació:*
