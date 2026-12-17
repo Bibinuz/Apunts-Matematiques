@@ -60,9 +60,21 @@ html, body, * {
 .btn-print:hover { background: var(--color-accent-hover); }
 ::selection { background: #3b4a6b; }
 
+/* Diagrames TikZ (SVG negre sobre transparent): s'inverteixen. invert(0.86) deixa el negre com el
+   color del text (#dbdbdb) i el blanc dels farcits com el fons (#242424); hue-rotate(180deg) torna
+   els colors (vermell, taronja...) al seu to original. */
+.tikz-diagram svg { filter: invert(0.86) hue-rotate(180deg); }
+
 @media print {
-  /* El fons de @page cobreix també els marges: el full és fosc fins a la vora */
-  @page { background: #1d2027; }
+  /* Full fosc fins a la vora. Firefox/Waterfox no pinten el fons als marges de @page (queden blancs):
+     per això el full no té marges i els fan els paddings del contenidor, repetits a cada pàgina
+     (box-decoration-break: clone). Són els mateixos marges que @page a l'estil base. */
+  @page { margin: 0; background: #1d2027; }
+  .book-container {
+    padding: 2.2cm 1.8cm !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
 
   /* L'estil base força el blanc en imprimir: aquí es manté el fons fosc */
   html, body, .book-container { background: var(--bg-card) !important; }

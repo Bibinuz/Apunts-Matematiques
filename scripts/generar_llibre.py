@@ -42,6 +42,8 @@ import sys
 import json
 import base64
 import shutil
+import hashlib
+import tempfile
 import argparse
 import subprocess
 import unicodedata
@@ -71,6 +73,8 @@ ESTILS_DIR = Path(__file__).resolve().parent / "estils"     # estils alternatius
 KATEX_VERSION = "0.16.9"
 KATEX_CACHE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "apunts-matematiques" / f"katex-{KATEX_VERSION}"
 KATEX_CDN = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist"
+# Diagrames TikZ compilats a SVG amb latex + dvisvgm (es reutilitzen mentre el codi no canviï)
+TIKZ_CACHE = KATEX_CACHE.parent / "tikz"
 
 MESOS = [
     "Gener", "Febrer", "Març", "Abril", "Maig", "Juny",
@@ -286,13 +290,66 @@ def _regla_formula(display: bool, bloc: bool = False):
     return regla
 
 
+def compilar_tikz(codi: str):
+    """
+    Compila un bloc ```tikz amb latex + dvisvgm i retorna (svg, None) o (None, error).
+    Les lletres es converteixen en traços (--no-fonts): el diagrama és idèntic al de LaTeX i no depèn
+    de cap font. (TikZJax des de tikzjax.com tradueix alguns glifs a Unicode, p. ex. la fletxa de
+    \\vec a U+20D7, que les seves fonts no tenen: el navegador els treu d'una altra font i queden
+    desplaçats.) Els resultats es guarden a TIKZ_CACHE.
+    """
+    if "\\begin{document}" in codi:
+        preambul, _, cos = codi.partition("\\begin{document}")
+        cos = cos.split("\\end{document}")[0]
+    else:
+        preambul, cos = "", codi
+    font = ("\\documentclass[border=1pt]{standalone}\n"
+            "\\usepackage{tikz,amsmath,amssymb}\n" + preambul.strip() + "\n\\begin{document}\n"
+            + cos.strip() + "\n\\end{document}\n")
+    clau = hashlib.sha256(font.encode("utf-8")).hexdigest()[:16]
+    desat = TIKZ_CACHE / f"{clau}.svg"
+    if desat.exists():
+        svg = desat.read_text(encoding="utf-8")
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "d.tex").write_text(font, encoding="utf-8")
+            r = subprocess.run(["latex", "-interaction=nonstopmode", "-halt-on-error", "d.tex"],
+                               cwd=tmp, capture_output=True, text=True, errors="replace")
+            if r.returncode != 0:
+                err = next((l[2:] for l in r.stdout.splitlines() if l.startswith("! ")), "error de LaTeX")
+                return None, err.strip()
+            r = subprocess.run(["dvisvgm", "--no-fonts", "--exact-bbox", "-o", "d.svg", "d.dvi"],
+                               cwd=tmp, capture_output=True, text=True, errors="replace")
+            if r.returncode != 0 or not (Path(tmp) / "d.svg").exists():
+                return None, "dvisvgm: " + (r.stderr.strip().splitlines() or ["error"])[-1]
+            svg = (Path(tmp) / "d.svg").read_text(encoding="utf-8")
+        svg = svg[svg.find("<svg"):]
+        # Identificadors únics per diagrama: tots els SVG comparteixen el mateix document HTML
+        svg = re.sub(r"id='([^']+)'", lambda m: f"id='tz{clau}-{m.group(1)}'", svg)
+        svg = re.sub(r"#([A-Za-z][\w.-]*)", lambda m: f"#tz{clau}-{m.group(1)}"
+                     if f"id='tz{clau}-{m.group(1)}'" in svg else m.group(0), svg)
+        TIKZ_CACHE.mkdir(parents=True, exist_ok=True)
+        desat.write_text(svg, encoding="utf-8")
+    return svg, None
+
+
 def _plugin_tikz(md: MarkdownIt):
-    """Converteix blocs ```tikz en scripts de TikZJax."""
+    """Converteix blocs ```tikz en SVG (latex + dvisvgm) o, si no es pot, en scripts de TikZJax."""
     fence_original = md.renderer.rules.get("fence")
 
     def render_fence(self, tokens, idx, options, env):
         tok = tokens[idx]
         if tok.info.strip().lower() == "tikz":
+            if env.get("tikz_latex"):
+                svg, err = compilar_tikz(tok.content)
+                if svg:
+                    return f'<div class="tikz-diagram">{svg}</div>\n'
+                nota = env.get("nota")
+                if nota is not None and "problemes" in env:
+                    primera = next((l for l in tok.content.splitlines()
+                                    if l.strip() and "document" not in l), tok.content)
+                    env["problemes"].add(("error", localitzar(nota.path, primera),
+                                          f"diagrama TikZ incorrecte: {err}"))
             return f'<div class="tikz-diagram"><script type="text/tikz">\n{tok.content}\n</script></div>\n'
         if fence_original:
             return fence_original(tokens, idx, options, env)
@@ -983,8 +1040,7 @@ def generar_html(parts: list, titol_llibre: str = "Compendi General de Matemàti
   </div>
 
   <script>
-  /* Fórmules massa amples per a la seva columna: es redueixen fins a un 15 % i, si encara no hi caben,
-     ocupen tota l'amplada de la pàgina (estils a columnes) o es redueixen fins al 70 % (una columna).
+  /* Fórmules massa amples: es redueixen fins a un 15 % i, si encara no hi caben, fins al 70 %.
      Mai no es tallen. S'executa en carregar, en imprimir i quan canvia la mida de la finestra. */
   (function () {{
     const MIN_REDUCCIO = 0.85, MIN_ABSOLUT = 0.7;
@@ -993,28 +1049,13 @@ def generar_html(parts: list, titol_llibre: str = "Compendi General de Matemàti
         const k = d.querySelector('.katex');
         if (!k) continue;
         k.style.fontSize = '';
-        d.classList.remove('formula-ampla');
         const cab = () => k.scrollWidth <= d.clientWidth + 1;
         if (cab()) continue;
         let f = Math.max(MIN_REDUCCIO, (d.clientWidth - 2) / k.scrollWidth);
         k.style.fontSize = (f * 100).toFixed(1) + '%';
         if (cab()) continue;
-        const cols = d.closest('.chapter-body');
-        if (cols && parseInt(getComputedStyle(cols).columnCount) > 1) {{
-          k.style.fontSize = '';
-          d.classList.add('formula-ampla');
-          if (cab()) continue;
-        }}
         f = Math.max(MIN_ABSOLUT, (d.clientWidth - 2) / k.scrollWidth * (parseFloat(k.style.fontSize) || 100) / 100);
         k.style.fontSize = (f * 100).toFixed(1) + '%';
-      }}
-      // Taules massa amples per a una columna: ocupen tota l'amplada
-      for (const t of document.querySelectorAll('.chapter-body table')) {{
-        t.classList.remove('formula-ampla');
-        const cols = t.closest('.chapter-body'), cs = getComputedStyle(cols);
-        const n = parseInt(cs.columnCount) || 1;
-        const colW = (cols.clientWidth - (parseFloat(cs.columnGap) || 0) * (n - 1)) / n;
-        if (n > 1 && t.scrollWidth > colW + 1) t.classList.add('formula-ampla');
       }}
     }}
     window.ajustarFormules = ajustar;
@@ -1081,6 +1122,15 @@ def main():
              "connexió i detecta errors; cal Node.js). 'navegador': KaTeX des d'internet en obrir l'HTML. "
              "'auto' (per defecte): 'node' si està disponible, si no 'navegador'."
     )
+    parser.add_argument(
+        "--diagrames",
+        choices=["auto", "latex", "navegador"],
+        default="auto",
+        help="Com es renderitzen els blocs ```tikz. 'latex': es compilen a SVG amb latex + dvisvgm "
+             "(idèntics a LaTeX, també al PDF, sense connexió; detecta errors). 'navegador': TikZJax des "
+             "d'internet en obrir l'HTML (alguns símbols, com la fletxa de \\vec, surten desplaçats). "
+             "'auto' (per defecte): 'latex' si està instal·lat, si no 'navegador'."
+    )
 
     args = parser.parse_args()
 
@@ -1135,8 +1185,12 @@ def main():
             print("Error: --formules node requereix Node.js (https://nodejs.org) i npm.")
             return 1
     formules = Formules() if katex else None
+    tikz_latex = args.diagrames != "navegador" and bool(shutil.which("latex") and shutil.which("dvisvgm"))
+    if args.diagrames == "latex" and not tikz_latex:
+        print("Error: --diagrames latex requereix 'latex' i 'dvisvgm' (TeX Live amb el paquet pgf/TikZ).")
+        return 1
     problemes = set()
-    env = {"registre": registre, "formules": formules, "problemes": problemes}
+    env = {"registre": registre, "formules": formules, "problemes": problemes, "tikz_latex": tikz_latex}
 
     # 4. Renderització dels temes
     parts, total_temes = [], 0

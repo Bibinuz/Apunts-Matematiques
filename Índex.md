@@ -30,6 +30,6 @@ Assignatures avançades de segon any:
 > 	- `uv run scripts/generar_llibre.py -a Fonaments` per generar el llibre amb totes les assignatures el nom de les quals contingui `Fonaments` (sense distingir majúscules ni accents).
 > 		- Si fem `-a F` generarà el llibre de Fonaments i Funcions.
 > 	- `uv run scripts/generar_llibre.py --check` no genera cap llibre: revisa enllaços trencats i fórmules incorrectes i indica el fitxer i la línia. És recomanable fer-ho abans de pujar canvis.
-> 	- `uv run scripts/generar_llibre.py -s 1 -e compacte` genera el llibre amb un estil alternatiu: `compacte`, `fosc` o `esquema` (detalls al [`README.md`](README.md)).
+> 	- `uv run scripts/generar_llibre.py -s 1 -e compacte` genera el llibre amb un estil alternatiu: `compacte` o `fosc` (detalls al [`README.md`](README.md)).
 > - Obrint aquest fitxer html en el navegador pots descarregar el llibre com a **PDF**. Si tens [Node.js](https://nodejs.org) instal·lat, les fórmules ja vénen renderitzades i el llibre es pot llegir sense connexió.
 > - **Afegir nous apunts:** Consulta el document guia situat a l'arrel: [`GUIA_APUNTS.md`](GUIA_APUNTS.md).

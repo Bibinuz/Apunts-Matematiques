@@ -75,7 +75,6 @@ No cal saber fer servir la terminal ni comandes complexes de Git:
     |---|---|
     | `compacte` | Imprimir: mateix aspecte, lletra i espais reduïts, capítols sense salt de pàgina. |
     | `fosc` | Llegir de nit. El PDF també surt fosc (per a pantalla o tauleta, no per imprimir en paper). |
-    | `esquema` | Repassar: dues columnes, sense pàgines de presentació de cada assignatura, demostracions atenuades. Les fórmules que no caben a la columna es redueixen una mica o passen a ocupar tota l'amplada: mai no es tallen. |
 
     Els estils alternatius s'apliquen a sobre de l'estil per defecte i només redefineixen el que canvia, així que qualsevol millora de l'estil base arriba a tots. Per crear-ne un de nou, n'hi ha prou d'afegir un fitxer `scripts/estils/<nom>.css`.
 - **Vista de Graf (*Graph View*):** Prem `Ctrl + G` per explorar gràficament la xarxa de connexions i dependències entre conceptes matemàtics.

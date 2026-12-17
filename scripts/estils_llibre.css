@@ -623,8 +623,12 @@ th {
     margin: 2.2cm 1.8cm 2.2cm 1.8cm;
   }
 
+  /* Alçada en mm i no en vh: Firefox/Waterfox calculen els vh d'impressió sobre el full sencer (o la
+     finestra), no sobre l'àrea útil, i la portada desbordava a la pàgina següent.
+     --alcada-portada = 297mm (A4) - marges verticals de @page - 3mm de seguretat. */
   .cover {
-    height: 100vh;
+    height: var(--alcada-portada, 250mm);
+    min-height: 0;
     margin: 0;
     page-break-after: always;
     break-after: page;

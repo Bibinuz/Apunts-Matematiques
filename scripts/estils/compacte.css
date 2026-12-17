@@ -63,6 +63,7 @@ th, td { padding: 4px 8px; }
   body { font-size: 9.5pt; }
 
   @page { margin: 1.4cm 1.3cm 1.5cm 1.3cm; }
+  .cover { --alcada-portada: 265mm; }
 
   /* Els capítols no comencen pàgina nova: només ho fan les parts (assignatures) */
   .chapter { page-break-before: auto; break-before: auto; }
