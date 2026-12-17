@@ -11,7 +11,7 @@ Bones pràctiques, convencions d'estil i protocol per redactar i actualitzar els
 3. **Fidelitat al Temari Impartit:** Les notes han de reflectir el que realment s'ha fet a classe. No s'han d'afegir teories o seccions de llibres externs que no s'hagin explicat.
 4. **Tractament d'Errors o Errates:** Si en passar a net es detecta una relliscada (un signe equivocat, un error de càlcul, un índex canviat o una incoherència lògica), es corregeix per mantenir el rigor.
 5. **Interconnexió:** Ús de wikilinks d'Obsidian (`[[Nom de la Nota]]`) i actualització dels índexs perquè tot estigui connectat.
-6. **Compatibilitat amb l'Script de Generació:** Escriu utilitzant només elements estàndard de Markdown i $\LaTeX$ perquè l'script que genera el llibre HTML pugui interpretar i reconèixer totes les notes sense errors. Evita extensions particulars o diagrames com Mermaid que puguin trencar la compilació.
+6. **Compatibilitat amb l'Script de Generació:** Escriu utilitzant només elements estàndard de Markdown i $\LaTeX$ perquè l'script que genera el llibre HTML pugui interpretar i reconèixer totes les notes sense errors. Evita extensions particulars o diagrames com Mermaid que puguin trencar la compilació. Diagrames i gràfics Tikz són vàlids i recomanats sempre que ajudin a la comprensió del tema.
 
 ---
 
@@ -53,6 +53,8 @@ Matematiques/
   * `> [!WARNING] Atenció`: Trampes típiques o casos especials.
   * `> [!TIP] Intuïció`: Interpretacions geomètriques o consells pràctics.
 * **Navegació:** Al final de cada nota s'inclouen enllaços a l'`[[Índex]]`, a l'índex del curs (`[[Índex - 1r Curs]]`), a l'índex de l'assignatura, i al tema anterior/següent.
+* **Exemples:** Quan s'afegeixin exemples fer-ho utilitzant "####".
+* **Demostracions:** Començar totes les demostracions amb una petita explicació del mètode seguit i l'objectiu. Començar-les sempre amb la paraula "**Demostració:**", en negreta.
 
 ---
 

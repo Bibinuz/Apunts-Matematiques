@@ -286,6 +286,20 @@ def _regla_formula(display: bool, bloc: bool = False):
     return regla
 
 
+def _plugin_tikz(md: MarkdownIt):
+    """Converteix blocs ```tikz en scripts de TikZJax."""
+    fence_original = md.renderer.rules.get("fence")
+
+    def render_fence(self, tokens, idx, options, env):
+        tok = tokens[idx]
+        if tok.info.strip().lower() == "tikz":
+            return f'<div class="tikz-diagram"><script type="text/tikz">\n{tok.content}\n</script></div>\n'
+        if fence_original:
+            return fence_original(tokens, idx, options, env)
+        return self.renderToken(tokens, idx, options, env)
+
+    md.add_render_rule("fence", render_fence)
+
 def _crear_motor_markdown() -> MarkdownIt:
     md = (MarkdownIt("commonmark", {"html": True})
           .enable(["table", "strikethrough"])
@@ -298,6 +312,7 @@ def _crear_motor_markdown() -> MarkdownIt:
     _plugin_wikilinks(md)
     _plugin_callouts(md)
     _plugin_capcaleres(md)
+    _plugin_tikz(md)
     return md
 
 
@@ -913,7 +928,12 @@ def generar_html(parts: list, titol_llibre: str = "Compendi General de Matemàti
             ],
             throwOnError: false
           }}); window.ajustarFormules && window.ajustarFormules();"></script>"""
-
+    cos_html = "".join(body)
+    capcalera_tikz = ""
+    if 'type="text/tikz"' in cos_html:
+        capcalera_tikz = """  <!-- TikZJax -->
+  <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+  <script src="https://tikzjax.com/v1/tikzjax.js"></script>"""
     return f"""<!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -926,6 +946,7 @@ def generar_html(parts: list, titol_llibre: str = "Compendi General de Matemàti
 {css_contingut}
   </style>
 
+{capcalera_tikz}
 {capcalera_katex}
 </head>
 <body>
@@ -958,7 +979,7 @@ def generar_html(parts: list, titol_llibre: str = "Compendi General de Matemàti
     {"".join(toc)}
 
     <!-- Parts i Capítols -->
-    {"".join(body)}
+    {cos_html}
   </div>
 
   <script>

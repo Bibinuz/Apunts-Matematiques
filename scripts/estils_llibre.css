@@ -520,7 +520,7 @@ a.internal-link:hover {
 }
 
 /* ==========================================================================
-   TAULES DE DADES
+   TAULES DE DADES I DIAGRAMES
    ========================================================================== */
 table {
   width: 100%;
@@ -545,6 +545,14 @@ th {
   background: var(--bg-page);
   font-family: var(--font-heading);
 }
+
+.tikz-diagram {
+  display: flex;
+  justify-content: center;
+  margin: 1.2em 0;
+  break-inside: avoid;
+}
+
 
 /* ==========================================================================
    BARRA D'EINES I BOTÓ PER IMPRIMIR (PANTALLA)
