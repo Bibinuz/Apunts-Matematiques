@@ -55,6 +55,7 @@ Benvingut/da al mòdul de **Funcions de Variable Real 1**. Aquest bloc estableix
 - **Funcions invertibles**
 - **Teorema de Weierstrass**
 - **Continuïtat uniforme**
+- **Funcions interessants (potencial, logarítmica i infinitèsims)**
 
 ---
 *Enllaços de navegació:*
